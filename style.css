@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+    /* Sanrio Theme */
+    --pink-light: #ffebf2;
+    --pink-main: #ff85a2;
+    --purple-main: #a29bfe;
+    --kuromi-dark: #2d3436;
+    --kuromi-accent: #6c5ce7;
+    
+    /* Disney Theme */
+    --fox-orange: #e67e22;
+    --bear-brown: #a0522d;
+    --forest-green: #2ecc71;
+    
+    /* Layout */
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --text-main: #2d3436;
+    --text-light: #636e72;
+    
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, #fff5f8 0%, #f0e6ff 50%, #e8f5e9 100%);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+    background-attachment: fixed;
+}
+
+h1, h2, h3 {
+    font-family: 'Comfortaa', cursive;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    background: linear-gradient(45deg, var(--pink-main), var(--purple-main));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    max-width: 600px;
+}
+
+/* Section Themes */
+.section {
+    padding: 6rem 2rem;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Sanrio Section */
+.sanrio-section {
+    background: linear-gradient(to bottom, transparent, rgba(255, 133, 162, 0.1));
+}
+
+.kuromi-card {
+    background: rgba(45, 52, 54, 0.9);
+    color: white;
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 1rem;
+    flex: 1;
+}
+
+.mymelody-card {
+    background: rgba(255, 235, 242, 0.9);
+    color: var(--pink-main);
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 1rem;
+    flex: 1;
+}
+
+/* Disney Section */
+.disney-section {
+    background: linear-gradient(to bottom, transparent, rgba(160, 82, 45, 0.1));
+}
+
+/* Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 350px;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.gallery-item:hover {
+    transform: scale(1.03) translateY(-10px);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+/* Psychology/Memory Section */
+.psychology-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--purple-main);
+    color: white;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* Stickers */
+.sticker {
+    position: absolute;
+    width: 80px;
+    height: auto;
+    border: 4px solid white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 5;
+    transition: var(--transition-smooth);
+    pointer-events: auto;
+}
+
+.sticker:hover {
+    transform: scale(1.2) rotate(5deg) !important;
+    z-index: 10;
+}
+
+.sticker-1 { top: -40px; left: -40px; transform: rotate(-12deg); }
+.sticker-2 { top: -30px; right: -30px; transform: rotate(15deg); }
+.sticker-3 { bottom: -20px; left: 20px; transform: rotate(-5deg); width: 60px; }
+.sticker-4 { bottom: -40px; right: 50px; transform: rotate(10deg); width: 100px; }
+
+/* Floating Decorations */
+.floating-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.floating-item {
+    position: absolute;
+    opacity: 0.2;
+    font-size: 1.5rem;
+    animation: float-around 15s linear infinite;
+}
+
+@keyframes float-around {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(30px, 50px) rotate(10deg); }
+    66% { transform: translate(-20px, 100px) rotate(-10deg); }
+    100% { transform: translate(0, 150vh) rotate(360deg); }
+}
+
+/* Button */
+.btn-birthday {
+    background: linear-gradient(45deg, var(--pink-main), var(--purple-main));
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'Comfortaa', cursive;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 2rem;
+    transition: var(--transition-smooth);
+    box-shadow: 0 10px 20px rgba(255, 133, 162, 0.3);
+}
+
+.btn-birthday:hover {
+    transform: scale(1.1) rotate(-3deg);
+    box-shadow: 0 15px 30px rgba(255, 133, 162, 0.5);
+}
+
+.btn-birthday:active {
+    transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .container { padding: 1rem; }
+    .section { padding: 4rem 1rem; }
+}
